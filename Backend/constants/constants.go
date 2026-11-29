@@ -41,6 +41,9 @@ const (
 	//Query to retreive all schedules
 	GetAllSchedules string = `SELECT * FROM schedules`
 
+	//Query to retrieve all supervisor	
+	GetSupervisors string = `SELECT * FROM supervisors`
+
 
 	// Query to update a specialist's information in the database by their ID
 	UpdateSpecialist     string = `

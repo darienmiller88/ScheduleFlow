@@ -1,9 +1,28 @@
 package repositories
 
-import "ScheduleFlow/Backend/models"
+import (
+	"ScheduleFlow/Backend/models"
 
-type SuperVisorRepository interface {
+	"github.com/jmoiron/sqlx"
+)
+
+type SupervisorRepository interface {
 
 	//Retrieve all supervisors from supervisors table
-	GetSuperVisors() models.Result[models.Supervisor]
+	GetSupervisors() models.Result[models.Supervisor]
+}
+
+type supervisorRepository struct {
+	db *sqlx.DB
+}
+
+func NewSupervisorRepository(db *sqlx.DB) SupervisorRepository {
+	return supervisorRepository{
+		db: db,
+	}
+}
+
+// GetSuperVisors implements [SupervisorRepository].
+func (s supervisorRepository) GetSupervisors() models.Result[models.Supervisor] {
+	panic("unimplemented")
 }
