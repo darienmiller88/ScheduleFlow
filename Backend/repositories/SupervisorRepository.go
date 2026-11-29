@@ -1,7 +1,10 @@
 package repositories
 
 import (
+	"ScheduleFlow/Backend/constants"
 	"ScheduleFlow/Backend/models"
+	"ScheduleFlow/Backend/utils"
+	"net/http"
 
 	"github.com/jmoiron/sqlx"
 )
@@ -9,7 +12,7 @@ import (
 type SupervisorRepository interface {
 
 	//Retrieve all supervisors from supervisors table
-	GetSupervisors() models.Result[models.Supervisor]
+	GetSupervisorsDB() models.Result[[]models.Supervisor]
 }
 
 type supervisorRepository struct {
@@ -17,12 +20,18 @@ type supervisorRepository struct {
 }
 
 func NewSupervisorRepository(db *sqlx.DB) SupervisorRepository {
-	return supervisorRepository{
+	return &supervisorRepository{
 		db: db,
 	}
 }
 
 // GetSuperVisors implements [SupervisorRepository].
-func (s supervisorRepository) GetSupervisors() models.Result[models.Supervisor] {
-	panic("unimplemented")
+func (s supervisorRepository) GetSupervisorsDB() models.Result[[]models.Supervisor] {
+	supervisors := []models.Supervisor{}
+
+	if err :=s.db.Select(&supervisors, constants.GetSupervisors); err != nil{
+		return utils.GetResult(err, http.StatusInternalServerError, supervisors)
+	}
+
+	return utils.GetResult(nil, http.StatusOK, supervisors)
 }
