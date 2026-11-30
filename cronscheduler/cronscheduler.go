@@ -11,6 +11,7 @@ import (
 
 func NewSchedulerForSendingEmails(
 	scheduleService services.ScheduleService, 
+	supervisorService services.SupervisorService,
 	emailSendService services.EmailSendService,
 ) gocron.Scheduler{
 	s, _ := gocron.NewScheduler()
@@ -21,12 +22,22 @@ func NewSchedulerForSendingEmails(
 		gocron.NewTask(
 			func() error{
 				schedulesResult := scheduleService.GetAllSchedules()
-
+				
 				if schedulesResult.Err != nil {
 					return schedulesResult.Err
 				}
 
+				supervisorResult := supervisorService.GetSupervisors()
+
+				if supervisorResult.Err != nil {
+					return schedulesResult.Err
+				}
+
+
 				for _, schedule := range schedulesResult.ResultData {
+					emailSendService.SendEmailToSupervisors(services.EmailRequest{
+						
+					})
 					log.Printf("sche %v", schedule)
 				}
 
