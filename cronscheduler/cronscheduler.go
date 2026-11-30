@@ -34,11 +34,22 @@ func NewSchedulerForSendingEmails(
 					return schedulesResult.Err
 				}
 
-				// specialistsResult :=
+				specialistsResult := specialistService.GetAllSpecialists()
+
+				if specialistsResult.Err != nil {
+					return specialistsResult.Err
+				}
+
+				specialistMap := make(map[int]string)
+
+				//Create a map that assigns specialist id to email so it can be indexed into belowe
+				for _, specialist := range specialistsResult.ResultData{
+					specialistMap[specialist.ID] = specialist.Email
+				}
 
 				for _, schedule := range schedulesResult.ResultData {
 					emailSendService.SendEmailToSupervisors(services.EmailRequest{
-
+						
 					})
 					log.Printf("sche %v", schedule)
 				}

@@ -57,7 +57,7 @@ func NewSpecialistService(specialistRepo repositories.SpecialistRepository) Spec
 
 // GetAllSpecialists implements [SpecialistService].
 func (s *specialistService) GetAllSpecialists() models.Result[[]models.Specialist] {
-	panic("unimplemented")
+	return s.specialistRepo.GetAllSpecialistsDB()
 }
 
 // Method to authenticate a specialist by checking if the provided email and password match the stored credentials
