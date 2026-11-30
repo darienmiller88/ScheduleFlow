@@ -19,6 +19,7 @@ type SpecialistRepository interface {
 	UpdateSpecialistDB(specialist models.Specialist) models.Result[models.Specialist]
 	AddSpecialistDB(specialist models.Specialist) models.Result[models.Specialist]
 	GetSpecialistByEmailDB(email string) models.Result[models.Specialist]
+	GetAllSpecialistsDB() models.Result[[]models.Specialist]
 	GetPasswordByEmailDB(email string) models.Result[string]
 	GetSpecialistByIdDB(id int) models.Result[models.Specialist]
 	GetSpecialistByStringIdDB(id string) models.Result[models.Specialist]
@@ -30,11 +31,23 @@ type specialistRepository struct {
 	db *sqlx.DB
 }
 
+
 // NewSpecialistRepository creates a new instance of the SpecialistRepository with the provided database connection.
 func NewSpecialistRepository(db *sqlx.DB) SpecialistRepository {
 	return &specialistRepository{
 		db: db,
 	}
+}
+
+// GetAllSpecialistsDB implements [SpecialistRepository].
+func (s *specialistRepository) GetAllSpecialistsDB() models.Result[[]models.Specialist] {
+	specialists := []models.Specialist{}
+
+	if err := s.db.Get(&specialists, constants.GetSpecialists); err != nil{
+		return utils.GetResult(err, http.StatusInternalServerError, specialists)
+	}
+
+	return utils.GetResult(nil, http.StatusOK, specialists)
 }
 
 // Adds a new specialists to the DB with the credientials provided in the specialist parameter.
