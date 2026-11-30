@@ -3,15 +3,16 @@ package cronscheduler
 import (
 	"ScheduleFlow/Backend/services"
 	"ScheduleFlow/Backend/utils"
-	"log"
 	"github.com/google/uuid"
-
+	
 	"github.com/go-co-op/gocron/v2"
+	"log"
 )
 
 func NewSchedulerForSendingEmails(
 	scheduleService services.ScheduleService, 
 	supervisorService services.SupervisorService,
+	specialistService services.SpecialistService,
 	emailSendService services.EmailSendService,
 ) gocron.Scheduler{
 	s, _ := gocron.NewScheduler()
@@ -33,10 +34,11 @@ func NewSchedulerForSendingEmails(
 					return schedulesResult.Err
 				}
 
+				// specialistsResult :=
 
 				for _, schedule := range schedulesResult.ResultData {
 					emailSendService.SendEmailToSupervisors(services.EmailRequest{
-						
+
 					})
 					log.Printf("sche %v", schedule)
 				}

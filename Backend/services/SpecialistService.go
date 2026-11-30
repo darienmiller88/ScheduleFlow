@@ -38,17 +38,26 @@ type SpecialistService interface {
 	// GetSpecialistByEmail retrieves a specialist from the database using their email.
 	// Returns the specialist as a models.Specialist.
 	GetSpecialistByEmail(email string) models.Result[models.Specialist]
+
+	//
+	GetAllSpecialists() models.Result[[]models.Specialist]
 }
 
 type specialistService struct {
 	specialistRepo repositories.SpecialistRepository
 }
 
+
 // NewSpecialistService creates a new instance of the SpecialistService with the provided SpecialistRepository.
 func NewSpecialistService(specialistRepo repositories.SpecialistRepository) SpecialistService {
 	return &specialistService{
 		specialistRepo: specialistRepo,
 	}
+}
+
+// GetAllSpecialists implements [SpecialistService].
+func (s *specialistService) GetAllSpecialists() models.Result[[]models.Specialist] {
+	panic("unimplemented")
 }
 
 // Method to authenticate a specialist by checking if the provided email and password match the stored credentials
