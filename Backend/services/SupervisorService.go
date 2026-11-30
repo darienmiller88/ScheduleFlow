@@ -8,7 +8,7 @@ import (
 type SupervisorService interface {
 
 	//Get all supervisors from db
-	GetSupervisors() models.Result[[]models.Supervisor]
+	GetSupervisorEmails() models.Result[[]string]
 }
 
 type supervisorService struct {
@@ -22,6 +22,6 @@ func NewSupervisorService(supervisorRepository repositories.SupervisorRepository
 }
 
 // GetSupervisors implements [SupervisorService].
-func (s *supervisorService) GetSupervisors() models.Result[[]models.Supervisor] {
-	return s.supervisorRepository.GetSupervisorsDB()
+func (s *supervisorService) GetSupervisorEmails() models.Result[[]string] {
+	return s.supervisorRepository.GetSupervisorEmailsDB()
 }

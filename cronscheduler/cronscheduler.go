@@ -28,7 +28,7 @@ func NewSchedulerForSendingEmails(
 					return schedulesResult.Err
 				}
 
-				supervisorResult := supervisorService.GetSupervisors()
+				supervisorResult := supervisorService.GetSupervisorEmails()
 
 				if supervisorResult.Err != nil {
 					return schedulesResult.Err

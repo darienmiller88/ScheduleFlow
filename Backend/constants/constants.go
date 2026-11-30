@@ -41,8 +41,8 @@ const (
 	//Query to retreive all schedules
 	GetAllSchedules string = `SELECT * FROM schedules`
 
-	//Query to retrieve all supervisor	
-	GetSupervisors string = `SELECT * FROM supervisors`
+	//Query to retrieve all supervisor emails
+	GetSupervisorEmails string = `SELECT email FROM supervisors`
 
 	//Query to retireve all specialists
 	GetSpecialists string = `SELECT * FROM specialists`

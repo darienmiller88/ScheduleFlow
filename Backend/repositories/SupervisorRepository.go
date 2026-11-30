@@ -11,8 +11,8 @@ import (
 
 type SupervisorRepository interface {
 
-	//Retrieve all supervisors from supervisors table
-	GetSupervisorsDB() models.Result[[]models.Supervisor]
+	//Retrieve all supervisor emails from supervisors table
+	GetSupervisorEmailsDB() models.Result[[]string]
 }
 
 type supervisorRepository struct {
@@ -26,10 +26,10 @@ func NewSupervisorRepository(db *sqlx.DB) SupervisorRepository {
 }
 
 // GetSuperVisors implements [SupervisorRepository].
-func (s supervisorRepository) GetSupervisorsDB() models.Result[[]models.Supervisor] {
-	supervisors := []models.Supervisor{}
+func (s supervisorRepository) GetSupervisorEmailsDB() models.Result[[]string] {
+	supervisors := []string{}
 
-	if err :=s.db.Select(&supervisors, constants.GetSupervisors); err != nil{
+	if err :=s.db.Select(&supervisors, constants.GetSupervisorEmails); err != nil{
 		return utils.GetResult(err, http.StatusInternalServerError, supervisors)
 	}
 
