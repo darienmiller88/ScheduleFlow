@@ -76,15 +76,15 @@ func WeekOfString(t time.Time) string {
 	daysSinceMonday := (weekday + 6) % 7
 
 	monday := t.AddDate(0, 0, -daysSinceMonday)
-	sunday := monday.AddDate(0, 0, 6)
+	friday := monday.AddDate(0, 0, 4)
 
-	if monday.Month() == sunday.Month() {
+	if monday.Month() == friday.Month() {
 		// Same month: "Dec 16-22, 2024"
-		return fmt.Sprintf("%s %d-%d, %d", monday.Format("Jan"), monday.Day(), sunday.Day(), monday.Year())
+		return fmt.Sprintf("%s %d-%d, %d", monday.Format("Jan"), monday.Day(), friday.Day(), monday.Year())
 	}
 
 	// Spans two months: "Dec 30, 2024 - Jan 5, 2025"
-	return fmt.Sprintf("%s - %s", monday.Format("Jan 2, 2006"), sunday.Format("Jan 2, 2006"))
+	return fmt.Sprintf("%s - %s", monday.Format("Jan 2, 2006"), friday.Format("Jan 2, 2006"))
 }
 
 // Helper function to allow repos to send result payloads with less text.

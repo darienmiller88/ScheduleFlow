@@ -1,8 +1,11 @@
 package cronscheduler
 
 import (
+	"ScheduleFlow/Backend/models"
 	"ScheduleFlow/Backend/services"
 	"ScheduleFlow/Backend/utils"
+	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/google/uuid"
@@ -43,11 +46,11 @@ func NewSchedulerForSendingEmails(
 					return specialistsResult.Err
 				}
 
-				specialistMap := make(map[int]string)
+				specialistMap := make(map[int]models.Specialist)
 
 				//Create a map that assigns specialist id to email so it can be indexed into belowe
 				for _, specialist := range specialistsResult.ResultData{
-					specialistMap[specialist.ID] = specialist.Email
+					specialistMap[specialist.ID] = specialist
 				}
 
 				//I do not want to expose the email of the supervisors, so I will extract the one I need
@@ -61,10 +64,20 @@ func NewSchedulerForSendingEmails(
 					}
 				}
 
+				//Generate cc list by excluding the "to" email
+				ccList := slices.DeleteFunc(supervisorResult.ResultData, func(email string) bool {
+					return strings.HasPrefix(email, "m")
+				})
+
 				for _, schedule := range schedulesResult.ResultData {
+					specialist := specialistMap[schedule.ID]
+
 					emailSendService.SendEmailToSupervisors(services.EmailRequest{
 						From: "Automated <noreply@darienmiller.com>",
 						To: []string{toEmail},
+						CC: ccList,
+						ReplyTo: specialistMap[schedule.ID].Email,
+						Subject: fmt.Sprintf("%s - schedule for %s", specialist.FirstName + " " + specialist.LastName),
 					})
 					log.Printf("sche %v", schedule)
 				}
