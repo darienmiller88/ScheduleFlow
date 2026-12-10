@@ -7,10 +7,11 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
+	"log"
 
 	"github.com/google/uuid"
 
-	"log"
 
 	"github.com/go-co-op/gocron/v2"
 )
@@ -45,7 +46,7 @@ func NewSchedulerForSendingEmails(
 				if specialistsResult.Err != nil {
 					return specialistsResult.Err
 				}
-
+				//f5ft
 				specialistMap := make(map[int]models.Specialist)
 
 				//Create a map that assigns specialist id to email so it can be indexed into belowe
@@ -71,13 +72,14 @@ func NewSchedulerForSendingEmails(
 
 				for _, schedule := range schedulesResult.ResultData {
 					specialist := specialistMap[schedule.ID]
+					weekOfSchedule := utils.WeekOfString(time.Now().AddDate(0, 0, 7))//offset by 7 for next week
 
 					emailSendService.SendEmailToSupervisors(services.EmailRequest{
 						From: "Automated <noreply@darienmiller.com>",
 						To: []string{toEmail},
 						CC: ccList,
 						ReplyTo: specialistMap[schedule.ID].Email,
-						Subject: fmt.Sprintf("%s - schedule for %s", specialist.FirstName + " " + specialist.LastName),
+						Subject: fmt.Sprintf("%s - schedule for %s", specialist.FirstName + " " + specialist.LastName, weekOfSchedule),
 					})
 					log.Printf("sche %v", schedule)
 				}

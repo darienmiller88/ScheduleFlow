@@ -79,11 +79,11 @@ func WeekOfString(t time.Time) string {
 	friday := monday.AddDate(0, 0, 4)
 
 	if monday.Month() == friday.Month() {
-		// Same month: "Dec 16-22, 2024"
+		// Same month: "Dec 16-20, 2024"
 		return fmt.Sprintf("%s %d-%d, %d", monday.Format("Jan"), monday.Day(), friday.Day(), monday.Year())
 	}
 
-	// Spans two months: "Dec 30, 2024 - Jan 5, 2025"
+	// Spans two months: "Dec 30, 2024 - Jan 3 2025"
 	return fmt.Sprintf("%s - %s", monday.Format("Jan 2, 2006"), friday.Format("Jan 2, 2006"))
 }
 
