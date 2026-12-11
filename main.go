@@ -24,6 +24,7 @@ import (
 	// "github.com/go-co-op/gocron/v2"
 )
 
+//push from my new laptop
 func main() {
 	godotenv.Load()
 	database.ConnectToPostgreSQL()
