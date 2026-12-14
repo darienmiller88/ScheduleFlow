@@ -13,6 +13,20 @@ const(
 	wednesday int = 3
 )
 
+func GetThankYouEmail(specialistName string, specialty string, email string) string{
+	return fmt.Sprintf( `
+		<b>Thank you</b></br>
+		<b>%s</b>
+		<b>%s Specialist, Community Outreach</b><br/>
+		<div>175 Lawrence Avenue | Brooklyn, NY 11230</div>
+		<div>Microsoft Teams: %s</div>
+		<div style="text-decoration: underline; color: blue">%s</div>
+		<div style="text-decoration: underline">www.adaptcommunitynetwork.org </div>
+		<div style="font-style: italic">(formerly United Cerebral Palsy of New York City) </div><br/>
+		<img src="./static/img/adaptcommunitynetwork.png" alt="" style="width: 15vw; height: auto"/>
+	`, specialistName, specialty, specialistName, email)
+}
+
 func getNoon() time.Time{
 	currentTime := time.Now()
 	loc, _ := time.LoadLocation("America/New_York")
