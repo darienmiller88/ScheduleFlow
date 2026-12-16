@@ -115,7 +115,7 @@ func (e *resendEmailService) SendEmailToSupervisors(emailReq EmailRequest) error
 		Html:    emailReq.HTML,
 		Attachments: []*resend.Attachment{
 			{
-				Filename: emailReq.Filepath,
+				Path: emailReq.Filepath,
 			},
 		},
 	})

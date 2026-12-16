@@ -47,6 +47,8 @@ type Specialist struct {
 	LastName         string `db:"last_name"`
 	Email            string `db:"email"`
 	Password         string `db:"password_hash"`
+	Specialty        string `db:"specialty"`
+	PhoneNumber		 string `db:"phone_number"`
 
 	//will hold the first letter of the first and last name, ex -> (D)arien (M)iller = DM
 	NameAbbrev       string `db:"name_abbrev"`	

@@ -13,18 +13,83 @@ const(
 	wednesday int = 3
 )
 
-func GetThankYouEmail(specialistName string, specialty string, email string) string{
-	return fmt.Sprintf( `
-		<b>Thank you</b></br>
-		<b>%s</b>
-		<b>%s Specialist, Community Outreach</b><br/>
+func GetScheduledEmailHtml(specialist models.Specialist) string {
+	return fmt.Sprintf(`
+		<div>Good afternoon,</div><br/>
+		<div>Here is my schedule for next week.</div><br/>
+		<strong>Thank you,</strong><br/>
+		<strong>%s</strong><br/>
+		<strong>%s Specialist, Community Outreach</strong><br/>
+
 		<div>175 Lawrence Avenue | Brooklyn, NY 11230</div>
 		<div>Microsoft Teams: %s</div>
-		<div style="text-decoration: underline; color: blue">%s</div>
-		<div style="text-decoration: underline">www.adaptcommunitynetwork.org </div>
-		<div style="font-style: italic">(formerly United Cerebral Palsy of New York City) </div><br/>
-		<img src="./static/img/adaptcommunitynetwork.png" alt="" style="width: 15vw; height: auto"/>
-	`, specialistName, specialty, specialistName, email)
+		<a href="mailto:%s">%s</a>
+		<div><a href="https://www.adaptcommunitynetwork.org">www.adaptcommunitynetwork.org</a></div>
+		<div style="font-style: italic">(formerly United Cerebral Palsy of New York City)</div>
+		<br/>
+
+		<table role="presentation" cellpadding="0" cellspacing="0" border="0"
+			style="border-collapse: collapse; width: 600px; max-width: 100%;">
+
+			<!-- Main ADAPT logo -->
+			<tr>
+				<td colspan="4" align="left" style="padding-bottom: 8px;">
+					<img
+						src="https://res.cloudinary.com/dkoxyxhgx/image/upload/f_auto/q_auto/adaptcommunitynetwork_zx1ruk.png"
+						alt="ADAPT Community Network"
+						width="400"
+						style="display: block; width: 400px; max-width: 100%; height: auto; border: 0;"
+					/>
+				</td>
+			</tr>
+
+			<!-- Accreditation logos -->
+			<tr>
+				<td width="25%" align="left" valign="middle">
+					<img
+						src="https://res.cloudinary.com/dkoxyxhgx/image/upload/v1797262779/carf_r3x6ea.png"
+						alt="CARF"
+						width="75"
+						style="display: block; width: 75px; height: auto; border: 0;"
+					/>
+				</td>
+
+				<td width="25%" align="left" valign="middle">
+					<img
+						src="https://res.cloudinary.com/dkoxyxhgx/image/upload/v1797262769/cql_ylkzk4.png"
+						alt="CQL"
+						width="100"
+						style="display: block; width: 100px; height: auto; border: 0;"
+					/>
+				</td>
+
+				<td width="25%" align="left" valign="middle">
+					<img
+						src="https://res.cloudinary.com/dkoxyxhgx/image/upload/v1797262756/ncqa_p6cv3r.png"
+						alt="NCQA"
+						width="85"
+						style="display: block; width: 85px; height: auto; border: 0;"
+					/>
+				</td>
+
+				<td width="25%" align="left" valign="middle">
+					<img
+						src="https://res.cloudinary.com/dkoxyxhgx/image/upload/v1797262749/naset_ylajbz.png"
+						alt="NASET"
+						width="150"
+						style="display: block; width: 150px; height: auto; border: 0;"
+					/>
+				</td>
+			</tr>
+		</table>
+
+		<br/>
+
+		<strong style="font-style: italic">
+			The mission of ADAPT Community Network is empowering<br/>
+			people through innovative solutions, one person at a time.
+		</strong>
+	`, specialist.FirstName+" "+specialist.LastName, specialty, specialistName, email, email)
 }
 
 func getNoon() time.Time{

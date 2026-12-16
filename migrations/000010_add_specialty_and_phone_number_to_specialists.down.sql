@@ -1,0 +1,1 @@
+ALTER TABLE specialists DROP COLUMN specialty, DROP COLUMN phone_number;

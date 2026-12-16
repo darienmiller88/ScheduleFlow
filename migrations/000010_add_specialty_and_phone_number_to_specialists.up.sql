@@ -1,0 +1,1 @@
+ALTER TABLE specialists ADD COLUMN specialty VARCHAR(30) NOT NULL, ADD COLUMN phone_number VARCHAR(12) NOT NULL;

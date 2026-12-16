@@ -77,6 +77,7 @@ func NewSchedulerForSendingEmails(
 						CC:      ccList,
 						ReplyTo: specialistMap[schedule.ID].Email,
 						Subject: fmt.Sprintf("%s - schedule for %s", specialist.FirstName+" "+specialist.LastName, weekOfSchedule),
+						// HTML: utils.GetScheduledEmailHtml(),
 					})
 					log.Printf("sche %v", schedule)
 				}
