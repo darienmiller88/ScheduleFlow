@@ -89,7 +89,12 @@ func GetScheduledEmailHtml(specialist models.Specialist) string {
 			The mission of ADAPT Community Network is empowering<br/>
 			people through innovative solutions, one person at a time.
 		</strong>
-	`, specialist.FirstName+" "+specialist.LastName, specialty, specialistName, email, email)
+	`,  specialist.FirstName+" "+specialist.LastName, 
+		specialist.Specialty,
+		specialist.FirstName+" "+specialist.LastName,
+		specialist.Email, 
+		specialist.Email,
+	)
 }
 
 func getNoon() time.Time{
