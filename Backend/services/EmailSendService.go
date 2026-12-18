@@ -1,6 +1,8 @@
 package services
 
 import (
+	"ScheduleFlow/Backend/models"
+	"ScheduleFlow/Backend/utils"
 	"fmt"
 	"os"
 
@@ -10,6 +12,7 @@ import (
 type EmailSendService interface {
 	SendEmailToSupervisors(emailReq EmailRequest) error
 	SendVerificationEmail(toEmail string, firstName string, verificationCode string) error
+	SendTestEmailToMe(Specialist models.Specialist) error
 }
 
 type EmailRequest struct {
@@ -31,6 +34,23 @@ func NewEmailSendService() EmailSendService {
 	return &resendEmailService{
 		client: resend.NewClient(os.Getenv("RESEND_API_KEY")),
 	}
+}
+
+func (e *resendEmailService) SendTestEmailToMe(specialist models.Specialist) error {
+	_, err := e.client.Emails.Send(&resend.SendEmailRequest{
+		From:    "ScheduleFlow <noreply@darienmiller.com>",
+		To:      []string{"darienmiller88@yahoo.com"},
+		Cc:      []string{"darienm931@gmail.com", "da.miller@ucpnyc.org"},
+		ReplyTo: "randyshackleford3@gmail.com",
+		Subject: "Test email with schedule",
+		Html:    utils.GetScheduledEmailHtml(specialist),
+	})
+
+	if err != nil {
+		return err
+	}
+
+	return nil
 }
 
 // SendVerificationEmail implements [EmailSendService].

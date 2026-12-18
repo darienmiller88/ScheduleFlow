@@ -130,13 +130,11 @@ func SendBackToHome(sm *scs.SessionManager) func(http.Handler) http.Handler {
 
             // If userID is not 0, it means the user is authenticated, so redirect to home page
             if userID != 0 {
-                fmt.Println("User is authenticated, redirecting to home page:", userID)
-
-                if req.Method == http.MethodPost {
+                if req.Method == http.MethodGet {
+                    http.Redirect(res, req, "/home", http.StatusSeeOther)
+                }else{
                     res.Header().Set("HX-Redirect", "/home")
                     res.WriteHeader(http.StatusOK)
-                }else{
-                    http.Redirect(res, req, "/home", http.StatusSeeOther)
                 }
 
                 return
