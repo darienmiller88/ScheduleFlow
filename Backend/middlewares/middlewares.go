@@ -107,11 +107,11 @@ func CheckVerified(sm *scs.SessionManager, emailVerificationService services.Ema
 
             switch result.StatusCode {
                 case http.StatusOK:
-                    if req.Method == http.MethodPost {
+                    if req.Method == http.MethodGet {
+                        http.Redirect(res, req, "/verification", http.StatusSeeOther)
+                    }else{
                         res.Header().Set("HX-Redirect", "/verification")
                         res.WriteHeader(http.StatusOK)
-                    }else{
-                        http.Redirect(res, req, "/verification", http.StatusSeeOther)
                     }
                 case http.StatusNotFound:
                     next.ServeHTTP(res, req)
