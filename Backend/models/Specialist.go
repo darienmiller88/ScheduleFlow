@@ -35,6 +35,8 @@ var (
 
 	//Email must be an actual email, and have "@ucpnyc.org" as the domain
 	emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@ucpnyc\.org$`)
+
+	phoneNumberRegex = regexp.MustCompile(`[0-9]{3}-[0-9]{3}-[0-9]{4}`)
 )
 
 type Specialist struct {
@@ -65,6 +67,14 @@ func (s *Specialist) Validate() error {
 
 	if err := s.validatePassword(); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+func (s *Specialist) validatePhoneNumber() error{
+	if !phoneNumberRegex.MatchString(s.PhoneNumber){
+		return fmt.Errorf("Phone number must be of form: 333-333-3333")
 	}
 
 	return nil
