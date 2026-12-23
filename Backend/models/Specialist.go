@@ -17,6 +17,12 @@ const (
 
 	// password min length
 	minPasswordLen int = 8
+
+	//min char length of the specialty of the specialist
+	minSpecialtyLen int = 3
+
+	//max char length of the specialty of the specialist
+	maxSpecialtyLen int = 20
 )
 
 var (
@@ -80,6 +86,18 @@ func (s *Specialist) Validate() error {
 func (s *Specialist) validatePhoneNumber() error{
 	if !phoneNumberRegex.MatchString(s.PhoneNumber){
 		return fmt.Errorf("Phone number must be of form: 333-333-3333")
+	}
+
+	return nil
+}
+
+func (s *Specialist) validateSpecialty() error {
+	if len(s.Specialty) < minSpecialtyLen {
+		return fmt.Errorf("specialty name must be at least % characters long", minSpecialtyLen)
+	}
+
+	if len(s.Specialty) > maxSpecialtyLen {
+		return fmt.Errorf("specialty name must be at most % characters long", maxSpecialtyLen)
 	}
 
 	return nil

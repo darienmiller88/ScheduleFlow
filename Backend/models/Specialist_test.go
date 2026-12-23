@@ -20,6 +20,7 @@ func TestSpecialist_Validate(t *testing.T) {
 				LastName:  "Miller",
 				Email:     "darien@ucpnyc.org",
 				Password:  "Password1!",
+				PhoneNumber: ,
 			},
 			wantErr: false,
 		},
