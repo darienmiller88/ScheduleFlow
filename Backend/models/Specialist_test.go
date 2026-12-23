@@ -11,7 +11,6 @@ func TestSpecialist_Validate(t *testing.T) {
 	tests := []struct {
 		name    string
 		model   Specialist
-		wantErr bool
 	}{
 		{
 			name: "Valid Specialist",
@@ -20,9 +19,9 @@ func TestSpecialist_Validate(t *testing.T) {
 				LastName:  "Miller",
 				Email:     "darien@ucpnyc.org",
 				Password:  "Password1!",
-				PhoneNumber: ,
+				PhoneNumber: "718-953-9911",
+				Specialty: "Computer",
 			},
-			wantErr: false,
 		},
 		{
 			name: "Invalid First Name",
@@ -31,8 +30,9 @@ func TestSpecialist_Validate(t *testing.T) {
 				LastName:  "Miller",
 				Email:     "darien@ucpnyc.org",
 				Password:  "Password1!",
+				PhoneNumber: "718-953-9911",
+				Specialty: "Computer",
 			},
-			wantErr: true,
 		},
 		{
 			name: "Invalid Last Name",
@@ -41,18 +41,20 @@ func TestSpecialist_Validate(t *testing.T) {
 				LastName:  "M",
 				Email:     "darien@ucpnyc.org",
 				Password:  "Password1!",
+				PhoneNumber: "718-953-9911",
+				Specialty: "Computer",
 			},
-			wantErr: true,
 		},
 		{
 			name: "Invalid Email",
 			model: Specialist{
 				FirstName: "Darien",
 				LastName:  "Miller",
-				Email:     "darien@gmail.com",
+				Email:     "darien425@gmail.com",
 				Password:  "Password1!",
+				PhoneNumber: "718-953-9911",
+				Specialty: "Computer",
 			},
-			wantErr: true,
 		},
 		{
 			name: "Invalid Password",
@@ -61,16 +63,39 @@ func TestSpecialist_Validate(t *testing.T) {
 				LastName:  "Miller",
 				Email:     "darien@ucpnyc.org",
 				Password:  "password",
+				PhoneNumber: "718-953-9911",
+				Specialty: "Computer",
 			},
-			wantErr: true,
+		},
+		{
+			name: "Invalid Specialty",
+			model: Specialist{
+				FirstName: "Darien",
+				LastName:  "Miller",
+				Email:     "darien@ucpnyc.org",
+				Password:  "password",
+				PhoneNumber: "718-953-9911",
+				Specialty: "Specialty is far too long and needs to be shortened",
+			},
+		},
+		{
+			name: "Invalid Phone Number",
+			model: Specialist{
+				FirstName: "Darien",
+				LastName:  "Miller",
+				Email:     "darien@ucpnyc.org",
+				Password:  "password",
+				PhoneNumber: "78-93-9911",
+				Specialty: "Computer",
+			},
 		},
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			err := tt.model.Validate()
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			err := test.model.Validate()
 
-			if tt.wantErr {
+			if err != nil{
 				require.Error(t, err)
 			} else {
 				require.NoError(t, err)

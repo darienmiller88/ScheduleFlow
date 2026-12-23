@@ -80,6 +80,10 @@ func (s *Specialist) Validate() error {
 		return err
 	}
 
+	if err := s.validateSpecialty(); err != nil {
+		return err
+	}
+
 	return nil
 }
 
@@ -93,11 +97,11 @@ func (s *Specialist) validatePhoneNumber() error{
 
 func (s *Specialist) validateSpecialty() error {
 	if len(s.Specialty) < minSpecialtyLen {
-		return fmt.Errorf("specialty name must be at least % characters long", minSpecialtyLen)
+		return fmt.Errorf("specialty name must be at least %d characters long", minSpecialtyLen)
 	}
 
 	if len(s.Specialty) > maxSpecialtyLen {
-		return fmt.Errorf("specialty name must be at most % characters long", maxSpecialtyLen)
+		return fmt.Errorf("specialty name must be at most %d characters long", maxSpecialtyLen)
 	}
 
 	return nil
