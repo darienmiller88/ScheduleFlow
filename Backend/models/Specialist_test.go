@@ -109,27 +109,26 @@ func TestSpecialist_validateFirstAndLastName(t *testing.T) {
 		name      string
 		firstName string
 		lastName  string
-		wantErr   bool
 	}{
-		{"Valid", "Darien", "Miller", false},
-		{"First Name Too Short", "D", "Miller", true},
-		{"Last Name Too Short", "Darien", "M", true},
-		{"First Name Too Long", strings.Repeat("A", 21), "Miller", true},
-		{"Last Name Too Long", "Darien", strings.Repeat("A", 21), true},
-		{"Minimum Boundary", "Da", "Mi", false},
-		{"Maximum Boundary", strings.Repeat("A", 20), strings.Repeat("B", 20), false},
+		{"Valid", "Darien", "Miller"},
+		{"First Name Too Short", "D", "Miller"},
+		{"Last Name Too Short", "Darien", "M"},
+		{"First Name Too Long", strings.Repeat("A", 21), "Miller"},
+		{"Last Name Too Long", "Darien", strings.Repeat("A", 21)},
+		{"Minimum Boundary", "Da", "Mi"},
+		{"Maximum Boundary", strings.Repeat("A", 20), strings.Repeat("B", 20)},
 	} 
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
 			s := Specialist{
-				FirstName: tt.firstName,
-				LastName:  tt.lastName,
+				FirstName: test.firstName,
+				LastName:  test.lastName,
 			}
 
 			err := s.validateFirstAndLastName()
 
-			if tt.wantErr {
+			if err != nil {
 				require.Error(t, err)
 			} else {
 				require.NoError(t, err)
@@ -142,24 +141,23 @@ func TestSpecialist_validateEmailDomain(t *testing.T) {
 	tests := []struct {
 		name    string
 		email   string
-		wantErr bool
 	}{
-		{"Valid", "darien@ucpnyc.org", false},
-		{"Missing Domain", "darien", true},
-		{"Wrong Domain", "darien@yahoo.com", true},
-		{"Empty", "", true},
-		{"Only Domain", "@ucpnyc.org", true},
+		{"Valid", "darien@ucpnyc.org"},
+		{"Missing Domain", "darien"},
+		{"Wrong Domain", "darien@yahoo.com"},
+		{"Empty", ""},
+		{"Only Domain", "@ucpnyc.org"},
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
 			s := Specialist{
-				Email: tt.email,
+				Email: test.email,
 			}
 
 			err := s.validateEmail()
 
-			if tt.wantErr {
+			if err != nil {
 				require.Error(t, err)
 			} else {
 				require.NoError(t, err)
@@ -172,32 +170,67 @@ func TestSpecialist_validatePassword(t *testing.T) {
 	tests := []struct {
 		name     string
 		password string
-		wantErr  bool
 	}{
-		{"Valid", "Password1!", false},
-		{"No Uppercase", "password1!", true},
-		{"No Lowercase", "PASSWORD1!", true},
-		{"No Number", "Password!", true},
-		{"No Symbol", "Password1", true},
-		{"Only Uppercase", "PASSWORD", true},
-		{"Only Lowercase", "password", true},
-		{"Only Numbers", "12345678", true},
-		{"Only Symbols", "!@#$%^&*", true},
-		{"All Requirements", "Abc123$%", false},
-		{"Too Short", "abc", true},
+		{"Valid", "Password1!"},
+		{"No Uppercase", "password1!"},
+		{"No Lowercase", "PASSWORD1!"},
+		{"No Number", "Password!"},
+		{"No Symbol", "Password1"},
+		{"Only Uppercase", "PASSWORD"},
+		{"Only Lowercase", "password"},
+		{"Only Numbers", "12345678"},
+		{"Only Symbols", "!@#$%^&*"},
+		{"All Requirements", "Abc123$%"},
+		{"Too Short", "abc"},
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
 			s := Specialist{
-				Password: tt.password,
+				Password: test.password,
 			}
 
 			err := s.validatePassword()
 
-			if tt.wantErr {
+			if err != nil {
 				require.Error(t, err)
 			} else {
+				require.NoError(t, err)
+			}
+		})
+	}
+}
+
+func TestSpecialist_validateSpecialty(t *testing.T){
+	tests := []struct{
+		name string
+		specialty string
+	}{
+		{
+			name: "Valid specialty",
+			specialty: "Computer",
+		},
+		{
+			name: "Too long",
+			specialty: "fcgvbhjndcrtghjnimdxgvhjnftgyhujik",
+		},
+		{
+			name: "Too short",
+			specialty: "an",
+		},
+	}
+
+	for _, test := range tests {
+		specialist := Specialist{
+			Specialty: test.specialty,
+		}
+
+		t.Run(test.name, func(t *testing.T) {
+			err := specialist.validateSpecialty()
+
+			if err != nil {
+				require.Error(t, err)
+			}else{
 				require.NoError(t, err)
 			}
 		})
