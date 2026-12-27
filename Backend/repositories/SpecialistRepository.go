@@ -60,6 +60,8 @@ func (s *specialistRepository) AddSpecialistDB(specialist models.Specialist) mod
 		specialist.Email,
 		specialist.Password,
 		specialist.NameAbbrev,
+		specialist.Specialty,
+		specialist.PhoneNumber,
 	).Scan(&specialist.ID)
 
 	if err != nil {

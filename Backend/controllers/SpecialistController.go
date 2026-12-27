@@ -65,7 +65,6 @@ func (s *SpecialistController) registerSpecialistRoutes() {
 	s.Router.With(
 		httprate.LimitBy(1, 10 * time.Second, middlewares.ClientIPKey),
 		middlewares.SendBackToHome(s.sessionManager), 
-		middlewares.CheckNotVerified(s.sessionManager, s.emailVerificationService),
 	).Post("/signup", s.signUp)
 
 	//Rate limit to 1 per 3 seconds. This is to prevent spamming the email verification code.
