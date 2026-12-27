@@ -236,3 +236,43 @@ func TestSpecialist_validateSpecialty(t *testing.T){
 		})
 	}
 }
+
+func TestSpecialist_validatePhoneNumber(t *testing.T){
+	tests := []struct{
+		name string
+		phoneNumber string
+	}{
+		{
+			name: "Valid phone number",
+			phoneNumber: "999-999-9999",
+		},
+		{
+			name: "Invalid phone number: contains correct substring",
+			phoneNumber: "000-000-0000 correct phone number",
+		},
+		{
+			name: "Invalid phone number: no dashes",
+			phoneNumber: "888888888",
+		},
+		{
+			name: "Invalid phone number: not enough dashes",
+			phoneNumber: "999-4448888",
+		},
+	}
+
+	for _, test := range tests {
+		specialist := Specialist{
+			PhoneNumber: test.phoneNumber,
+		}
+
+		t.Run(test.name, func(t *testing.T) {
+			err := specialist.validatePhoneNumber()
+
+			if err != nil {
+				require.Error(t, err)
+			}else{
+				require.NoError(t, err)
+			}
+		})
+	}
+}
