@@ -72,10 +72,13 @@ func CheckNotVerified(sm *scs.SessionManager, emailVerificationService services.
             //query the database to check if the user is verified
             result := emailVerificationService.GetEmailVerificationEntry(userID)
 
-            if result.Err != nil {
-                http.Error(res, result.Err.Error(), http.StatusInternalServerError)
+            //If a 500 is returned checking for a email verification entry, return it.
+            if result.StatusCode == http.StatusInternalServerError {
+                http.Error(res, result.Err.Error(), result.StatusCode)
                 return
             }
+
+            fmt.Println("result:", result)
 
             // If the user has already verified their email (no email verification found), redirect to the home page
             if result.StatusCode == http.StatusNotFound {

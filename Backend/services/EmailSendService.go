@@ -44,6 +44,11 @@ func (e *resendEmailService) SendTestEmailToMe(specialist models.Specialist) err
 		ReplyTo: "randyshackleford3@gmail.com",
 		Subject: "Test email with schedule",
 		Html:    utils.GetScheduledEmailHtml(specialist),
+		Attachments: []*resend.Attachment{
+			{
+				Path: "schedule.xlsx",
+			},
+		},
 	})
 
 	if err != nil {

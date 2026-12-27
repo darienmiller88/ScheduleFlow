@@ -16,7 +16,8 @@
 
     /* The hard stop so it never gets too wide on desktop */
     max-width: 45rem; 
-    margin: auto;
+    /* margin: auto; */
+    margin: 4rem 0;
 }
 
 .page-wrapper{

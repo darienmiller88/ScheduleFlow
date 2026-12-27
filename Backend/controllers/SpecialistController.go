@@ -197,11 +197,6 @@ func (s *SpecialistController) signIn(res http.ResponseWriter, req *http.Request
 		utils.SendHtmlError(res, http.StatusInternalServerError, fmt.Sprintf("Failed to renew session token: %v", err))
 		return
 	}
-
-	// Set session lifetime to 1 year if "Remember Me" is checked
-	if rememberMe {
-		s.sessionManager.Lifetime = 365 * (24 * time.Hour) 
-	}
 	
 	//if the specialist has not verified their email, redirect them to the verification page
 	if emailVerificationResult.StatusCode == http.StatusOK {
@@ -212,6 +207,11 @@ func (s *SpecialistController) signIn(res http.ResponseWriter, req *http.Request
 		res.Header().Set("HX-Redirect", "/verification")
 		res.WriteHeader(http.StatusOK)
 		return
+	}
+
+	// Set session lifetime to 1 year if "Remember Me" is checked
+	if rememberMe {
+		s.sessionManager.Lifetime = 365 * (24 * time.Hour) 
 	}
 
 	// Store the user ID in the session after successful login
@@ -234,11 +234,15 @@ func (s *SpecialistController) signUp(res http.ResponseWriter, req *http.Request
 	}
 
 	specialist := models.Specialist{
-		FirstName: req.FormValue("first-name"),
-		LastName:  req.FormValue("last-name"),
-		Password:  req.FormValue("password"),
-		Email:     req.FormValue("email"),
+		FirstName:   req.FormValue("first-name"),
+		LastName:    req.FormValue("last-name"),
+		Password:    req.FormValue("password"),
+		Email:       req.FormValue("email"),
+		PhoneNumber: req.FormValue("phone-number"),
+		Specialty:   req.FormValue("specialty"),
 	}
+
+	fmt.Println("specialist:", specialist)
 
 	// Validate the specialist data
 	result := s.specialistService.AddNewSpecialist(specialist)
