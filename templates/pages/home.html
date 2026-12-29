@@ -65,6 +65,8 @@
                         Upload new Schedule
                     </button>
 
+                    <!-- Show the schedule and stop schedule buttons only if the specialist has a schedule uploaded -->
+                    {{ if .HasScheduleQueue }}
                     <button 
                         class="base-button stop-btn-color"
                         hx-delete="/schedules/dequeue-schedule"
@@ -108,7 +110,8 @@
                         Schedule for next Tuesday
                     </button>
                 </form>
-                
+                {{ end }}
+
                 <div 
                     id="upload-result"
                     class="upload-result"

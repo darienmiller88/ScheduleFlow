@@ -34,6 +34,7 @@ type ViewsController struct {
 	emailVerificationService services.EmailVerificationService
 	sentEmailService         services.SentEmailService
 	scheduleService          services.ScheduleService
+	uploadService            services.UploadService
 }
 
 func NewViewsController(
@@ -77,6 +78,7 @@ func NewViewsController(
 		playerService:            specialistService,
 		sentEmailService:         sentEmailService,
 		scheduleService:          scheduleService,
+		uploadService:            uploadService,
 	}
 
 	vc.registerViewRoutes()
