@@ -1,3 +1,14 @@
+:root{
+    --page-background: #17152B;
+    --navbar: #211B3A;
+    --footer: #211B3A;
+    --box-background: #292343;
+    --main-text: #F5F2FF;
+    --accent-buttons: #A78BFA;
+    --secondary-accent:	#F08A70;
+    --secondary-text: #B9B2D0;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -5,6 +16,7 @@ body {
     display: grid;
     grid-template-rows: auto 1fr auto;
     height: 100vh;
+    background-color: var(--page-background);
 }
 
 /* Base Layout Config */
@@ -13,10 +25,12 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between; /* Keeps brand left and profile items right */
-    border-bottom: 0.125rem solid lightgray;
+    /* border-bottom: 0.125rem solid lightgray; */
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 4vw, 2.5rem);
-    background-color: #ffffff;
+
+    background-color: var(--navbar);
+    color: var(--main-text);
 }
 
 .nav-left-brand {
@@ -246,8 +260,11 @@ footer {
     font-weight: bold;
     font-size: clamp(0.75rem, 0.5rem + 1vw, 1rem);
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    background-color: #f8f9fa;
-    border-top: 0.125rem solid lightgray;
+    
+    background-color: var(--footer);
+    color: var(--main-text);
+
+    /* border-top: 0.125rem solid lightgray; */
     padding: clamp(1.25rem, 2vw, 2rem) clamp(1rem, 4vw, 2.5rem);
     text-align: center;
 }

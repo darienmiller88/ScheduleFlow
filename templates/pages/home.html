@@ -6,6 +6,8 @@
 
 {{ define "content"}}
     <div class="page-wrapper">
+
+        <!-- Schedule uploader -->
         <div class="upload-schedule" x-data="{ fileName: ''}">
             <div class="upload-title">Upload Schedule</div>
                 <form 
@@ -66,7 +68,7 @@
                     </button>
 
                     <!-- Show the schedule and stop schedule buttons only if the specialist has a schedule uploaded -->
-                    {{ if .HasScheduleQueue }}
+                    {{ if .HasScheduleQueued }}
                     <button 
                         class="base-button stop-btn-color"
                         hx-delete="/schedules/dequeue-schedule"
