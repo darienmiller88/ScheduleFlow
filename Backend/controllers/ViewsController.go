@@ -42,6 +42,7 @@ func NewViewsController(
 	scheduleService          services.ScheduleService,
 	specialistService        services.SpecialistService,
 	sentEmailService         services.SentEmailService,
+	uploadService            services.UploadService,
 ) *ViewsController {
 	partials, _ := filepath.Glob("./templates/partials/*.html")
 	pages, _ := filepath.Glob("./templates/pages/*.html")

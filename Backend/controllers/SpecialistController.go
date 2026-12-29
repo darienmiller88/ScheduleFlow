@@ -241,8 +241,6 @@ func (s *SpecialistController) signUp(res http.ResponseWriter, req *http.Request
 		Specialty:   req.FormValue("specialty"),
 	}
 
-	fmt.Println("specialist:", specialist)
-
 	// Validate the specialist data
 	result := s.specialistService.AddNewSpecialist(specialist)
 

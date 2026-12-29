@@ -31,6 +31,7 @@ func (c *IndexController) registerRoutes(db *sqlx.DB, sessionManager *scs.Sessio
 		services.NewScheduleService(repositories.NewScheduleRepository(db)),
 		services.NewSpecialistService(repositories.NewSpecialistRepository(db)),
 		services.NewSentEmailService(repositories.NewSentEmailRepository(db)),
+		services.NewUploadService(),
 	)
 	sc := NewSpecialistController(
 		services.NewSpecialistService(repositories.NewSpecialistRepository(db)),
