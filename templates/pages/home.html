@@ -8,8 +8,8 @@
     <div class="page-wrapper">
 
         <!-- Schedule uploader -->
-        <div class="upload-schedule" x-data="{ fileName: ''}">
-            <div class="upload-title">Upload Schedule</div>
+        <div class="upload-schedule box" x-data="{ fileName: ''}">
+            <div class="upload-title box-title">Upload Schedule</div>
                 <form 
                     hx-encoding="multipart/form-data"
                     hx-target="#upload-result"
@@ -131,8 +131,8 @@
         </div>
 
         <!-- Schedule Container -->
-        <div class="schedule-container">
-            <h2 class="schedule-title">Schedules Sent</h2>
+        <div class="schedule-container box">
+            <h2 class="schedule-title box-title">Schedules Sent</h2>
         
             <div class="table-responsive">
                 <table class="schedule-table">
@@ -162,8 +162,8 @@
         </div>
 
         <!-- Schedule Statistics -->
-        <div class="schedule-stats">
-            <div class="schedule-stats-title">Schedule Statistics</div>
+        <div class="schedule-stats box">
+            <div class="schedule-stats-title box-title">Schedule Statistics</div>
             <p>Total Schedules: {{ .NumPendingSchedules }}</p>
             <p>Sent Schedules: {{ .NumSentEmails }}</p>
             <p>Pending Schedules: {{ .NumPendingSchedules }}</p>

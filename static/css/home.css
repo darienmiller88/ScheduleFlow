@@ -7,8 +7,18 @@
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', sans-serif;
 }
 
+/* Background color for one of three boxes */
+.box{
+    background-color: var(--box-background);
+    color: var(--secondary-text);
+}
+
+/* Color for the title of each box */
+.box-title{
+    color: var(--main-text);
+}
+
 .upload-schedule{
-    background-color: #ffffff;
     border-radius: 0.5rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
     padding: 1rem;
@@ -81,11 +91,11 @@
 
 /* Color the upload button */
 .upload-btn-color{
-    background-color: #506ac8;
+    background-color: var(--accent-buttons);
 } 
 
 .upload-btn-color:hover{
-    background-color: #3955b6;
+    background-color: var(--accent-buttons-hover);
 }
 
 /* Color the schedule button */
@@ -127,7 +137,6 @@ Schedule Table Styling
 */
 
 .schedule-stats{
-    background-color: #ffffff;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
     border-radius: 0.5rem;
     padding: 1rem;
@@ -139,7 +148,6 @@ Schedule Table Styling
 
 /* Container Card Styling */
 .schedule-container {
-    background: #ffffff;
     border-radius: 0.5rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
     padding: 1.4rem;
@@ -147,7 +155,6 @@ Schedule Table Styling
 
 .schedule-title, .upload-title, .schedule-stats-title {
     font-size: 1.35rem;
-    color: #1a1a1a;
     margin: 1.5rem 0;
     font-weight: bold;
 }
