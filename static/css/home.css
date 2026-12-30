@@ -61,7 +61,7 @@
     flex-direction: column;
 
     padding: clamp(3rem, 4vw, 5rem) clamp(2.5rem, 3vw, 3.5rem);
-    background-color: rgb(245, 244, 246);
+    background-color: var(--secondary-text);
     color: black;
     border-radius: 0.5rem;
     border: 0.15rem dotted rgb(130, 132, 128);
@@ -72,7 +72,7 @@
 }
 
 .upload-btn:hover {
-    background-color: #e0e2e8;
+    background-color: var(--accent-buttons-light-hover);
 }
 
 /* Result container: fades out before being cleared */
@@ -154,6 +154,7 @@ Schedule Table Styling
 }
 
 .schedule-title, .upload-title, .schedule-stats-title {
+    text-align: center;
     font-size: 1.35rem;
     margin: 1.5rem 0;
     font-weight: bold;
