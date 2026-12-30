@@ -15,7 +15,11 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
-type HomePageData struct {
+type settingsPageData struct{
+	SpecialistData models.Specialist	
+}
+
+type homePageData struct {
 	SpecialistData      models.Specialist
 	SentEmails        []models.SentEmail
 	NumSentEmails       int
@@ -34,7 +38,6 @@ type ViewsController struct {
 	emailVerificationService services.EmailVerificationService
 	sentEmailService         services.SentEmailService
 	scheduleService          services.ScheduleService
-	uploadService            services.UploadService
 }
 
 func NewViewsController(
@@ -110,7 +113,19 @@ func (v *ViewsController) registerViewRoutes() {
 }
 
 func (v *ViewsController) settingsPage(res http.ResponseWriter, req *http.Request) { 
-	if err := v.pageTemplates["settings"].Execute(res, nil); err != nil {
+	userID := v.sessionManger.GetInt(req.Context(), "userID")
+	specialistResult := v.playerService.GetSpecialistById(userID)
+	
+	if specialistResult.Err != nil {
+		http.Error(res, "Error retrieving specialist data", http.StatusInternalServerError)
+		return
+	}
+
+	data := settingsPageData{
+		SpecialistData: specialistResult.ResultData,
+	}
+
+	if err := v.pageTemplates["settings"].Execute(res, data); err != nil {
 		http.Error(res, "Error rendering template", http.StatusInternalServerError)
 	}
 }
@@ -150,7 +165,7 @@ func (v *ViewsController) homePage(res http.ResponseWriter, req *http.Request) {
 		numPendingSchedules = 1
 	}
 
-	pageData := HomePageData{
+	pageData := homePageData{
 		SpecialistData: specialistResult.ResultData,
 		SentEmails:     sentEmailResult.ResultData,
 		NumSentEmails:  len(sentEmailResult.ResultData),
