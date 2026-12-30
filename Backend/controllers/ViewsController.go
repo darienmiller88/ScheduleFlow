@@ -43,7 +43,6 @@ func NewViewsController(
 	scheduleService          services.ScheduleService,
 	specialistService        services.SpecialistService,
 	sentEmailService         services.SentEmailService,
-	uploadService            services.UploadService,
 ) *ViewsController {
 	partials, _ := filepath.Glob("./templates/partials/*.html")
 	pages, _ := filepath.Glob("./templates/pages/*.html")
@@ -78,7 +77,6 @@ func NewViewsController(
 		playerService:            specialistService,
 		sentEmailService:         sentEmailService,
 		scheduleService:          scheduleService,
-		uploadService:            uploadService,
 	}
 
 	vc.registerViewRoutes()
@@ -99,11 +97,22 @@ func (v *ViewsController) registerViewRoutes() {
 
 	v.Router.With(
 		middlewares.RequireAuth(v.sessionManger), 
-		middlewares.CheckNotVerified(v.sessionManger, v.emailVerificationService),
+		middlewares.CheckVerified(v.sessionManger, v.emailVerificationService),
 	).Get("/view-schedule", v.viewSchedule)
+
+	v.Router.With(
+		middlewares.RequireAuth(v.sessionManger), 
+		middlewares.CheckVerified(v.sessionManger, v.emailVerificationService),
+	).Get("/settings", v.settingsPage)
 
 	v.Router.With(middlewares.SendBackToHome(v.sessionManger)).Get("/", v.loginPage)
 	v.Router.NotFound(v.notFound)
+}
+
+func (v *ViewsController) settingsPage(res http.ResponseWriter, req *http.Request) { 
+	if err := v.pageTemplates["settings"].Execute(res, nil); err != nil {
+		http.Error(res, "Error rendering template", http.StatusInternalServerError)
+	}
 }
 
 func (v *ViewsController) viewSchedule(res http.ResponseWriter, req *http.Request) { 
