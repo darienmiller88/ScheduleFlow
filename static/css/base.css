@@ -7,9 +7,45 @@
     --accent-buttons: #A78BFA;
     --accent-buttons-light-hover: #a392d8;
     --accent-buttons-hover: #8567e0;
-    --secondary-accent:	#F08A70;
     --secondary-text: #B9B2D0;
 }
+
+[data-theme="forest"]{
+    --page-background: #172720;
+    --navbar: #101B17;
+    --footer: #101B17;
+    --box-background: #24392F;
+    --main-text: #E8F2EC;
+    --accent-buttons: #78C6A3;
+    --accent-buttons-light-hover: #84c0a5;
+    --accent-buttons-hover: #4da87f;
+    --secondary-text: #A6BBAE;
+}
+
+[data-theme="midnight-navy"]{
+    --page-background: #111827;
+    --navbar: #0B1220;
+    --footer: #0B1220;
+    --box-background: #1E293B;
+    --main-text: #F1F5F9;
+    --accent-buttons: #818CF8;
+    --accent-buttons-light-hover: #818be5;
+    --accent-buttons-hover: #727ef0;
+    --secondary-text: #A1AFC1;
+}
+
+[data-theme="business"]{
+    --page-background: #E9EEF4;
+    --navbar: #DCE4ED;
+    --footer: #DCE4ED;
+    --box-background: #F8FAFC;
+    --main-text: #26364A;
+    --accent-buttons: #586CCB;
+    --accent-buttons-light-hover: #5e6cb3;
+    --accent-buttons-hover: #4a5dbb;
+    --secondary-text: #718096;
+}
+
 
 body {
     margin: 0;
@@ -68,14 +104,14 @@ nav .user-info .username:hover,
 nav .user-info .settings-icon:hover, 
 nav .user-info .sign-out-icon:hover {
     cursor: pointer;
-    color: #007bff; /* Bootstrap primary blue */
+    color: var(--accent-buttons); 
 }
 
 nav .user-info .acronym {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
-    background-color: #007bff;
+    background-color: var(--accent-buttons);
     color: white;
     display: flex;
     align-items: center;
@@ -90,7 +126,7 @@ nav .user-info .settings-icon,
 nav .user-info .sign-out-icon {
     font-size: clamp(0.8rem, 0.8rem + 1vw, 1.2rem);
     font-weight: bold;
-    color: #333;
+    color: var(--main-text);
     cursor: pointer;
 }
 
