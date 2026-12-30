@@ -256,8 +256,8 @@ Schedule Table Styling
     color: #4b5563; /* Subtle darkening color shift on interaction hover */
 }
 
-/* For ipad pro */
-@media (max-width: 1024px){
+/* Antyhing bigger than an Ipad Pro has the 3 boxes in a row */
+@media (max-width: 1033px){
     .page-wrapper{
         display: flex;
         flex-direction: column;
