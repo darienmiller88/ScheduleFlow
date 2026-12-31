@@ -141,14 +141,11 @@ nav .user-info .sign-out-icon {
     cursor: pointer;
 }
 
-
 nav .user-info .nav-item.active{
-    color: #506ac8;
+    color: var(--accent-buttons);
+    border: 2px solid var(--accent-buttons);
+    padding: 0.3rem 0.7rem;
 }
-
-/* nav .user-info .home,
-{
-} */
 
 /* Mobile Toggle Hamburger Styles */
 .menu-toggle {
