@@ -1,5 +1,9 @@
 {{ define "navbar" }}
-<nav x-data="{ mobileMenuOpen: false }">
+<nav x-data="{
+    mobileMenuOpen: false,
+    path: window.location.pathname,
+    isActive(prefix) { return this.path === prefix || this.path.startsWith(prefix + '/') }
+}">
     <div class="nav-left-brand">
         <img src="../../static/img/logo.png" alt="logo">
         <div class="nav-title">ScheduleFlow</div>
@@ -12,15 +16,25 @@
 
     <div class="user-info desktop-only">
         <div class="nav-item acronym">{{ .SpecialistData.NameAbbrev }}</div>
-        <a class="nav-item username" href="/home">{{ .SpecialistData.FirstName }} {{ .SpecialistData.LastName }}</a>
-        <div class="nav-item settings-icon">
-            <a href="/settings">
-                <i class="bi bi-gear"></i>
-            </a>
-        </div> 
+        <div class="nav-item username">{{ .SpecialistData.FirstName }} {{ .SpecialistData.LastName }}</div>
+
+        <a class="nav-item home" href="/home"
+           :class="{ 'active': isActive('/home') }"
+           :aria-current="isActive('/home') ? 'page' : false"
+           @click="path = '/home'">Home</a>
+
+        <a class="nav-item settings-icon" href="/settings"
+           :class="{ 'active': isActive('/settings') }"
+           :aria-current="isActive('/settings') ? 'page' : false"
+           @click="path = '/settings'">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span> 
+        </a>
+
         <div class="nav-item sign-out-icon" hx-post="/specialists/signout">
             <i class="bi bi-box-arrow-right sign-out-default"></i>
             <i class="bi bi-arrow-repeat spinner-icon"></i>
+            <span>Sign out</span> 
         </div>
     </div>
 
